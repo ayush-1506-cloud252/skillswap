@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+<link href="pages.css" rel="stylesheet"><title>Explore – SkillSwap</title></head>
+<body>
+<main class="dx-main"><div class="container-fluid dx-wrap">
+
+  <section class="dx-hero mb-4 d-flex flex-wrap justify-content-between align-items-center gap-4">
+    <div class="dx-slot">
+      <h2>Explore skill partners</h2>
+      <p>Find people who teach what you want to learn, and want to learn what you teach.</p>
+    </div>
+    <div class="dx-search dx-slot"><i class="bi bi-search"></i>
+      <input id="q" class="form-control" placeholder="Search by name or skill..."></div>
+  </section>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+    <div class="text-secondary" id="count"></div>
+    <div class="dx-seg" id="sort"><button class="on" data-s="match">Best match</button><button data-s="rating">Top rated</button></div>
+  </div>
+
+  <div class="row g-3 g-lg-4" id="list"></div>
+</div></main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+<script src="pages.js"></script>
+<script>
+const list = document.getElementById('list');
+let query = '', sortBy = 'match';
+
+function draw() {
+  const sent = getReq().filter(x => x.dir === 'out').map(x => String(x.userId));
+  const found = USERS
+    .filter(u => (u.name + ' ' + u.teach.join(' ') + ' ' + (u.learn || []).join(' ')).toLowerCase().includes(query.toLowerCase()))
+    .map(u => ({...u, s: score(u)}))
+    .sort((a, b) => sortBy === 'rating' ? (b.rating || 0) - (a.rating || 0) : b.s - a.s);
+
+  document.getElementById('count').textContent = found.length + (found.length === 1 ? ' partner found' : ' partners found');
+  list.innerHTML = found.map(u => {
+    const done = sent.includes(String(u.id));
+    return `
+  <div class="col-md-6 col-xl-4"><div class="dx-ucard">
+    <div class="d-flex align-items-center gap-3 mb-2">${avatar(u.name)}
+      <div><strong>${esc(u.name)}</strong><br><small class="text-secondary"><i class="bi bi-star-fill text-warning"></i> ${u.rating}</small></div>
+      <span class="badge-match ms-auto">${u.s}%</span></div>
+    <div class="dx-bar mb-3"><i data-w="${u.s}"></i></div>
+    <p class="small text-secondary">${esc(u.bio)}</p>
+    <div class="small fw-semibold mb-1">Teaches</div>${chips(u.teach)}
+    <div class="small fw-semibold mb-1 mt-1">Wants to learn</div>${chips(u.learn, 'alt')}
+    <button class="btn ${done ? 'btn-outline-custom' : 'btn-primary-custom'} btn-sm w-100 mt-3" data-id="${u.id}" ${done ? 'disabled' : ''}>
+      ${done ? '<i class="bi bi-check2 me-1"></i>Requested' : '<i class="bi bi-send me-1"></i>Send request'}</button>
+  </div></div>`;
+  }).join('') || '<div class="col-12"><div class="dx-empty"><i class="bi bi-search"></i>No one found. Try a different name or skill.</div></div>';
+  requestAnimationFrame(() => document.querySelectorAll('#list .dx-bar i').forEach(b => b.style.width = b.dataset.w + '%'));
+}
+draw();
+
+document.getElementById('q').oninput = e => { query = e.target.value; draw(); };
+document.getElementById('sort').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  sortBy = b.dataset.s;
+  document.querySelectorAll('#sort button').forEach(x => x.classList.toggle('on', x === b));
+  draw();
+};
+list.onclick = e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const r = getReq(), u = userById(b.dataset.id);
+  if (r.some(x => x.userId == u.id && x.dir === 'out')) return toast('Already requested');
+  r.push({id: Date.now(), userId: u.id, dir: 'out', give: (me.teach || [])[0] || 'My skill', get: u.teach[0], status: 'pending'});
+  DB.set('requests', r); toast('Request sent to ' + u.name); draw();
+};
+</script></body></html>

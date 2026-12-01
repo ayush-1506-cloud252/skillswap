@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+<link href="pages.css" rel="stylesheet"><title>Sessions – SkillSwap</title></head>
+<body>
+<main class="dx-main"><div class="container-fluid dx-wrap">
+
+  <section class="dx-hero mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="dx-slot">
+      <h2>Learning sessions</h2>
+      <p id="sub">Book a time with a partner and keep your swaps on schedule.</p>
+    </div>
+    <div class="dx-slot text-md-end"><div class="fs-1 fw-bold" style="font-family:Poppins" id="total">0</div><small class="opacity-75">sessions booked</small></div>
+  </section>
+
+  <div class="row g-3 g-lg-4">
+    <div class="col-lg-5"><form id="f" class="dx-panel">
+      <h5 class="mb-3"><i class="bi bi-calendar-plus me-2 text-primary"></i>Schedule a session</h5>
+      <div class="mb-3"><label class="form-label">With</label><select id="who" class="form-select"></select></div>
+      <div class="mb-3"><label class="form-label">Topic</label><input id="topic" class="form-control" placeholder="e.g. React basics"></div>
+      <div class="row g-3 mb-3">
+        <div class="col-6"><label class="form-label">Date</label><input type="date" id="date" class="form-control"></div>
+        <div class="col-6"><label class="form-label">Time</label><input type="time" id="time" class="form-control"></div>
+      </div>
+      <div class="mb-4"><label class="form-label">Mode</label>
+        <div class="dx-seg w-100" id="modeSeg"><button type="button" class="on flex-fill" data-m="Online"><i class="bi bi-camera-video me-1"></i>Online</button>
+          <button type="button" class="flex-fill" data-m="Offline"><i class="bi bi-geo-alt me-1"></i>Offline</button></div>
+        <select id="mode" class="d-none"><option>Online</option><option>Offline</option></select></div>
+      <button class="btn btn-primary-custom w-100">Book session</button>
+    </form></div>
+
+    <div class="col-lg-7"><div class="dx-panel">
+      <div class="dx-head"><h5>Upcoming sessions</h5></div>
+      <div id="list"></div>
+    </div></div>
+  </div>
+</div></main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+<script src="pages.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+$('who').innerHTML = USERS.map(u => `<option value="${u.id}">${esc(u.name)}</option>`).join('');
+$('date').min = new Date().toISOString().slice(0, 10);          // no past dates
+
+function draw() {
+  const s = DB.get('sessions', []).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  $('total').textContent = s.length;
+  $('sub').textContent = s.length ? 'Next up: ' + userById(s[0].userId).name + ' · ' + s[0].topic + ' on ' + s[0].date + ' at ' + s[0].time
+                                  : 'Book a time with a partner and keep your swaps on schedule.';
+  $('list').innerHTML = s.map(x => {
+    const d = new Date(x.date), ok = !isNaN(d);
+    return `<div class="dx-row">
+      <div class="dx-date"><b>${ok ? d.getDate() : '–'}</b><span>${ok ? MON[d.getMonth()] : ''}</span></div>
+      <div class="me-auto"><strong>${esc(userById(x.userId).name)}</strong> · ${esc(x.topic)}<br>
+        <small class="text-secondary"><i class="bi bi-clock me-1"></i>${x.time} &nbsp;<i class="bi ${x.mode === 'Online' ? 'bi-camera-video' : 'bi-geo-alt'} me-1"></i>${x.mode}</small></div>
+      <button class="btn btn-sm btn-outline-custom" data-id="${x.id}"><i class="bi bi-x-lg me-1"></i>Cancel</button></div>`;
+  }).join('') || '<div class="dx-empty"><i class="bi bi-calendar-x"></i>No sessions booked yet.<br>Use the form to book your first one.</div>';
+}
+draw();
+
+$('modeSeg').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $('mode').value = b.dataset.m;
+  document.querySelectorAll('#modeSeg button').forEach(x => x.classList.toggle('on', x === b));
+};
+$('f').onsubmit = e => {
+  e.preventDefault();
+  if (!$('topic').value.trim() || !$('date').value || !$('time').value) return toast('Fill topic, date and time');
+  const s = DB.get('sessions', []);
+  s.push({id: Date.now(), userId: $('who').value, topic: $('topic').value.trim(), date: $('date').value, time: $('time').value, mode: $('mode').value});
+  DB.set('sessions', s); e.target.reset(); $('mode').value = 'Online';
+  document.querySelectorAll('#modeSeg button').forEach((x, i) => x.classList.toggle('on', i === 0));
+  draw(); toast('Session booked');
+};
+$('list').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  DB.set('sessions', DB.get('sessions', []).filter(x => x.id != b.dataset.id)); draw(); toast('Session cancelled'); };
+</script></body></html>

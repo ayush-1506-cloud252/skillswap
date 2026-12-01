@@ -1,0 +1,82 @@
+/* pages.css – shared look for Dashboard, Explore, Requests, Sessions, Profile.
+   Load it AFTER style.css. All class names start with dx- so nothing clashes. */
+
+body{background:#f4f5fb;min-height:100vh}
+main.dx-main{padding:96px 0 56px;min-height:100vh}
+.dx-wrap{max-width:1320px;padding-left:24px;padding-right:24px}
+
+/* Navbar */
+#nav{background:#fff;box-shadow:0 1px 0 rgba(20,20,43,.06);padding:.7rem 0}
+#nav .nav-link{font-weight:500;color:#2b2d42;padding:.5rem .75rem;border-radius:8px;transition:background .2s,color .2s}
+#nav .nav-link:hover{background:#eeeafe;color:#6c4cf5}
+#nav .nav-link.active{background:#6c4cf5;color:#fff}
+#nav .nav-link .badge{font-size:.65rem;vertical-align:text-top}
+.dx-user{display:flex;align-items:center;gap:.6rem;font-weight:600}
+
+/* Banner */
+.dx-hero{border-radius:22px;padding:30px 36px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#6c4cf5 0%,#4f7cf0 55%,#1fb5b0 100%)}
+.dx-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12)}
+.dx-hero::before{content:"";position:absolute;right:140px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
+.dx-hero h2{font-family:'Poppins',sans-serif;font-weight:700;margin:0 0 .35rem}
+.dx-hero p{margin:0;opacity:.9;max-width:560px}
+.dx-hero .btn{position:relative;z-index:1;font-weight:600;border-radius:12px}
+.dx-hero .grad-text{background:none;-webkit-text-fill-color:#fff;color:#fff}
+.dx-hero .dx-slot{position:relative;z-index:1}
+
+/* Stat tiles */
+.dx-stat{display:flex;align-items:center;gap:16px;background:#fff;border-radius:18px;padding:22px;height:100%;
+  text-decoration:none;color:inherit;border:1px solid #ebecf5;transition:transform .2s,box-shadow .2s,border-color .2s}
+a.dx-stat:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(108,76,245,.14);border-color:#d9d2ff;color:inherit}
+.dx-stat .ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;flex:none}
+.dx-stat .num{font-family:'Poppins',sans-serif;font-size:2rem;font-weight:700;line-height:1}
+.dx-stat small{color:#6b6f85}
+
+/* Panels */
+.dx-panel{background:#fff;border-radius:20px;padding:24px;border:1px solid #ebecf5;height:100%}
+.dx-panel h5{font-family:'Poppins',sans-serif;font-weight:600;margin:0}
+.dx-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.dx-seg{display:inline-flex;background:#f1f2f9;border-radius:10px;padding:3px}
+.dx-seg button{border:0;background:none;padding:6px 14px;border-radius:8px;font-size:.85rem;font-weight:500;color:#6b6f85}
+.dx-seg button.on{background:#fff;color:#6c4cf5;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.dx-seg .n{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:10px;background:#e4e6f2;font-size:.72rem}
+.dx-seg .on .n{background:#eeeafe;color:#6c4cf5}
+
+/* Rows, bars, date badge */
+.dx-row{display:flex;align-items:center;gap:14px;padding:14px 12px;margin:0 -12px;border-radius:14px;transition:background .2s;flex-wrap:wrap}
+.dx-row:hover{background:#f6f4ff}
+.dx-row+.dx-row{border-top:1px solid #f0f1f7}
+.dx-bar{height:6px;border-radius:6px;background:#eceef7;overflow:hidden;margin-top:8px}
+.dx-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#6c4cf5,#1fb5b0);width:0;transition:width .9s ease}
+.dx-date{width:56px;flex:none;text-align:center;border-radius:12px;background:#eeeafe;color:#6c4cf5;padding:6px 0;line-height:1.1}
+.dx-date b{display:block;font-size:1.25rem;font-family:'Poppins',sans-serif}
+.dx-date span{font-size:.7rem;font-weight:600}
+
+/* Partner cards (Explore) */
+.dx-ucard{background:#fff;border:1px solid #ebecf5;border-radius:20px;padding:22px;height:100%;display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s,border-color .2s}
+.dx-ucard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(108,76,245,.14);border-color:#d9d2ff}
+.dx-ucard .btn{margin-top:auto;border-radius:12px;font-weight:600}
+
+/* Search + forms */
+.dx-search{position:relative;max-width:460px;width:100%}
+.dx-search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#6b6f85}
+.dx-search input{padding:12px 16px 12px 42px;border-radius:12px;border:0;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.dx-panel .form-control,.dx-panel .form-select{border-radius:12px;padding:.65rem .9rem;border-color:#e1e3ef}
+.dx-panel .form-control:focus,.dx-panel .form-select:focus{border-color:#6c4cf5;box-shadow:0 0 0 .2rem rgba(108,76,245,.15)}
+.dx-panel .form-label{font-weight:600;font-size:.9rem}
+.dx-panel .btn-primary-custom{border-radius:12px;padding:.7rem 1.2rem}
+
+/* Chips, empty state, big avatar */
+.dx-chip{display:inline-block;padding:4px 12px;border-radius:20px;background:#eeeafe;color:#6c4cf5;font-size:.82rem;font-weight:500;margin:0 6px 6px 0}
+.dx-chip.alt{background:#dcf7f2;color:#13a08f}
+.dx-empty{text-align:center;padding:32px 10px;color:#6b6f85}
+.dx-empty i{font-size:2.4rem;color:#c5bdf9;display:block;margin-bottom:6px}
+.dx-bigav{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:2.4rem;font-weight:700;color:#fff;
+  font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#6c4cf5,#1fb5b0);margin:0 auto 12px;box-shadow:0 8px 22px rgba(108,76,245,.3)}
+.dx-mini{display:flex;justify-content:space-around;text-align:center;border-top:1px solid #f0f1f7;margin-top:16px;padding-top:16px}
+.dx-mini b{display:block;font-family:'Poppins',sans-serif;font-size:1.3rem}
+.dx-mini small{color:#6b6f85}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:575px){.dx-hero{padding:24px 20px}.dx-wrap{padding-left:14px;padding-right:14px}}

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillSwap – Peer-to-Peer Learning</title>
+<!-- Bootstrap + Icons + Fonts (internet needed once to load) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="api.js"></script>
+<link href="style.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top" id="nav">
+  <div class="container">
+    <a class="navbar-brand brand" href="#home">
+      <span class="brand-icon"><i class="bi bi-arrow-left-right"></i></span>SkillSwap
+    </a>
+    <button class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#menu"><i class="bi bi-list fs-2"></i></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="#how">How It Works</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Explore Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+		<li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+  <li class="nav-item"><a class="nav-link" href="explore.html">Find Partners</a></li>
+  <li class="nav-item"><a class="nav-link" href="requests.html">Requests</a></li>
+  <li class="nav-item"><a class="nav-link" href="sessions.html">Sessions</a></li>
+  <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn-link-login" data-auth="login">Login</button>
+        <button class="btn btn-primary-custom" data-auth="signup">Sign In</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="tag"><i class="bi bi-stars"></i> Peer-to-peer learning, reinvented</span>
+        <h1>Share Your Skills.<br><span class="grad-text">Unlock New Possibilities.</span></h1>
+        <p class="lead">Connect with passionate learners, exchange knowledge, and grow together — without traditional learning barriers or fees.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <button class="btn btn-primary-custom btn-lg" data-auth="signup">Join SkillSwap <i class="bi bi-arrow-right ms-2"></i></button>
+          <a href="#skills" class="btn btn-outline-custom btn-lg">Explore Skills</a>
+        </div>
+        <div class="row mt-5 g-4">
+          <div class="col-4 stat"><h3><span class="count" data-target="6">0</span>+</h3><span>Learners</span></div>
+          <div class="col-4 stat"><h3><span class="count" data-target="16">0</span>+</h3><span>Skills</span></div>
+          <div class="col-4 stat"><h3><span class="count" data-target="0">0</span>+</h3><span>Sessions</span></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-img-wrap">
+          <!-- Replace src with your own image (e.g. images/hero.jpg) -->
+          <img class="hero-img" alt="Two people learning together at a laptop"
+               src="skillswap.jpg"
+               onerror="this.removeAttribute('src')">
+          <div class="match-card">
+            <img alt="" src="human.jpg" onerror="this.removeAttribute('src')">
+            <div><strong>Ayush ↔ Shubham</strong><br><small>UI/UX ↔ React</small></div>
+            <span class="badge-match">92%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HOW IT WORKS -->
+<section class="steps-bg" id="how">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="sec-title">Five steps to learning together</h2>
+      <p class="text-secondary fs-5">A simple, friction-free loop. Teach what you know, learn what you love.</p>
+    </div>
+    <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-5">
+      <div class="col"><div class="step"><span class="num">01</span><i class="bi bi-people"></i><h5>Create Your Profile</h5><p>Tell us what you can teach and what you want to learn.</p></div></div>
+      <div class="col"><div class="step"><span class="num">02</span><i class="bi bi-compass"></i><h5>Discover Skill Partners</h5><p>Get smart recommendations with reciprocal match scores.</p></div></div>
+      <div class="col"><div class="step"><span class="num">03</span><i class="bi bi-send"></i><h5>Send Exchange Requests</h5><p>Propose a swap: your skill for theirs — zero cost.</p></div></div>
+      <div class="col"><div class="step"><span class="num">04</span><i class="bi bi-calendar3"></i><h5>Schedule Learning Sessions</h5><p>Book a time, pick a mode, meet online or offline.</p></div></div>
+      <div class="col"><div class="step"><span class="num">05</span><i class="bi bi-star"></i><h5>Learn, Review &amp; Grow</h5><p>Rate each other, earn credits, build your learning streak.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+      <div>
+        <div class="sec-label">Popular skills</div>
+        <h2 class="sec-title mb-0">Pick your next obsession</h2>
+      </div>
+      <input type="text" id="skillSearch" class="form-control search-box" placeholder="Search a skill...">
+    </div>
+    <div class="row g-4" id="skillGrid"></div>
+    <p id="noSkill" class="text-center text-secondary mt-4 d-none">No skill found. <a href="#" data-auth="signup">Join and add it</a>.</p>
+    <div class="text-end mt-4"><a href="#" data-auth="signup" class="fw-semibold text-decoration-none" style="color:var(--primary)">Join to explore all →</a></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="pt-0" id="about">
+  <div class="container">
+    <div class="about-box">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <div class="sec-label">About us</div>
+          <h2 class="sec-title">Learning shouldn't cost a fortune</h2>
+          <p class="text-secondary">SkillSwap is a student-built platform where everyone is both a teacher and a learner. You trade what you know for what you want to know — no fees, no gatekeepers.Whether you're a coding enthusiast, a creative designer, a language learner, or someone passionate about discovering something new, our platform gives you the opportunity to connect with like-minded individuals and learn directly from one another.
+
+Here, your skills become someone else's opportunity, and their knowledge becomes your next achievement.
+
+Because the best way to learn is to learn from each other!
+</br>
+</br>
+At SkillSwap, we believe learning should be collaborative, accessible, and exciting.
+
+We are more than just a learning platform; we are a community where people exchange knowledge, discover hidden talents, and help each other achieve more.
+
+Everyone is an expert at something, and everyone has something left to learn.
+
+Our goal is to make skill-sharing simple, meaningful, and rewarding by connecting learners and mentors in one place.
+
+Your knowledge is someone's opportunity. Their knowledge is your next milestone.</p>
+        </div>
+        <div class="col-lg-6">
+          <div class="d-flex gap-3 mb-4 feat"><i class="bi bi-cash-coin"></i><div><strong>Completely free</strong><br><span class="text-secondary">Swap skills instead of paying for courses.</span></div></div>
+          <div class="d-flex gap-3 mb-4 feat"><i class="bi bi-bullseye"></i><div><strong>Smart matching</strong><br><span class="text-secondary">Reciprocal scores find partners who fit you.</span></div></div>
+          <div class="d-flex gap-3 feat"><i class="bi bi-camera-video"></i><div><strong>Online or offline</strong><br><span class="text-secondary">Meet in whichever way works for both of you.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="pt-0">
+  <div class="container">
+    <div class="cta">
+      <h2 class="sec-title text-white">Ready for your first swap?</h2>
+      <p class="mb-4 opacity-75">Create a free profile in under two minutes.</p>
+      <button class="btn" data-auth="signup">Join SkillSwap</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <div class="brand text-white mb-2"><span class="brand-icon" style="width:38px;height:38px;font-size:1.1rem"><i class="bi bi-arrow-left-right"></i></span>SkillSwap</div>
+        <p class="small">Peer-to-peer learning, reinvented.</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h6 class="text-white">Explore</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#how">How It Works</a></li><li><a href="#skills">Skills</a></li><li><a href="#about">About Us</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-4">
+        <h6 class="text-white">Contact</h6>
+        <p class="small mb-1"><i class="bi bi-envelope me-2"></i>hello@skillswap.com</p>
+        <div class="fs-5 d-flex gap-3"><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-github"></i></a><a href="#"><i class="bi bi-linkedin"></i></a></div>
+      </div>
+    </div>
+    <hr class="border-secondary mt-4">
+    <p class="small text-center mb-0">© <span id="year"></span> SkillSwap. Minor project.</p>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Back to top"><i class="bi bi-chevron-up"></i></button>
+
+<!-- AUTH MODAL (Login / Sign up) -->
+<div class="modal fade" id="authModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <h4 class="modal-title fw-bold" id="authTitle">Welcome back</h4>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="authForm" novalidate>
+          <div class="mb-3 d-none" id="nameGroup">
+            <label class="form-label">Full name</label>
+            <input type="text" class="form-control" id="fName" placeholder="Your name">
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" id="fEmail" placeholder="you@example.com">
+            <div class="invalid-feedback">Enter a valid email address.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" id="fPass" placeholder="Minimum 6 characters">
+            <div class="invalid-feedback">Password must be at least 6 characters.</div>
+          </div>
+          <button type="submit" class="btn btn-primary-custom w-100" id="authBtn">Login</button>
+        </form>
+        <p class="text-center text-secondary mt-3 mb-0 small">
+          <span id="switchText">New here?</span>
+          <a href="#" id="switchLink" class="fw-semibold" style="color:var(--primary)">Create an account</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL (loads signup.html) -->
+<div class="modal fade" id="signupModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-3" style="z-index:5" data-bs-dismiss="modal"></button>
+      <iframe id="signupFrame" title="Sign up form"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:2000;margin-top:70px">
+  <div id="toast" class="toast align-items-center text-bg-success border-0" role="alert">
+    <div class="d-flex"><div class="toast-body" id="toastMsg"></div>
+    <button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ---------- Skills data (edit/add freely) ----------
+const skills = [
+  {name:"Web Development",   icon:"bi-code-slash",     bg:"#ece8ff", color:"#6c4cf5"},
+  {name:"Python Programming",icon:"bi-cpu",            bg:"#dcf7f2", color:"#13a08f"},
+  {name:"UI/UX Design",      icon:"bi-brush",          bg:"#fff1cf", color:"#d98a0b"},
+  {name:"Graphic Design",    icon:"bi-palette",        bg:"#fde4ee", color:"#d6336c"},
+  {name:"Video Editing",     icon:"bi-film",           bg:"#eceef5", color:"#4a5068"},
+  {name:"Digital Marketing", icon:"bi-megaphone",      bg:"#ece8ff", color:"#6c4cf5"},
+  {name:"Data Science",      icon:"bi-graph-up",       bg:"#dcf7f2", color:"#13a08f"},
+  {name:"Communication",     icon:"bi-chat-square-text",bg:"#fff1cf", color:"#d98a0b"}
+];
+
+const grid = document.getElementById('skillGrid');
+function renderSkills(list){
+  grid.innerHTML = list.map(s => `
+    <div class="col-6 col-lg-3">
+      <div class="skill-card" data-skill="${s.name}">
+        <div class="skill-icon" style="background:${s.bg};color:${s.color}"><i class="bi ${s.icon}"></i></div>
+        <h6>${s.name}</h6><small>Taught by community mentors</small>
+      </div>
+    </div>`).join('');
+  document.getElementById('noSkill').classList.toggle('d-none', list.length > 0);
+}
+renderSkills(skills);
+
+// Live search
+document.getElementById('skillSearch').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  renderSkills(skills.filter(s => s.name.toLowerCase().includes(q)));
+});
+
+// Clicking a skill card asks the visitor to sign up
+grid.addEventListener('click', e => {
+  const card = e.target.closest('.skill-card');
+  if(card){ openAuth('signup'); showToast('Join SkillSwap to learn ' + card.dataset.skill + '!'); }
+});
+
+// ---------- Auth modal ----------
+const modal = new bootstrap.Modal(document.getElementById('authModal'));
+let mode = 'login';
+const signupModal = new bootstrap.Modal(document.getElementById('signupModal'));
+function openSignup(){
+  const f = document.getElementById('signupFrame');
+  f.src = 'signup.html';           // reload fresh form every time
+  signupModal.show();
+}
+window.addEventListener('message', e => {   // message sent by signup.html on success
+  if(e.data && e.data.type === 'signup-success'){
+    signupModal.hide();
+    showToast('Account created! Welcome to SkillSwap, ' + e.data.name + ' 🎉');
+	setTimeout(() => location.href = 'dashboard.html', 1500);
+  }
+});
+function openAuth(m){
+  if(m === 'signup'){ modal.hide(); openSignup(); return; }
+  mode = m;
+  const signup = m === 'signup';
+  document.getElementById('authTitle').textContent = signup ? 'Create your account' : 'Welcome back';
+  document.getElementById('authBtn').textContent   = signup ? 'Sign up' : 'Login';
+  document.getElementById('nameGroup').classList.toggle('d-none', !signup);
+  document.getElementById('switchText').textContent = signup ? 'Already a member?' : 'New here?';
+  document.getElementById('switchLink').textContent = signup ? 'Login' : 'Create an account';
+  document.getElementById('authForm').reset();
+  document.querySelectorAll('#authForm .form-control').forEach(i => i.classList.remove('is-invalid'));
+  modal.show();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-auth]');
+  if(t){ e.preventDefault(); openAuth(t.dataset.auth); }
+});
+document.getElementById('switchLink').addEventListener('click', e => {
+  e.preventDefault(); openAuth(mode === 'login' ? 'signup' : 'login');
+});
+
+document.getElementById('authForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('fName'), email = document.getElementById('fEmail'), pass = document.getElementById('fPass');
+  let ok = true;
+  if(mode === 'signup'){ const v = name.value.trim().length >= 2; name.classList.toggle('is-invalid', !v); ok = ok && v; }
+  const ve = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value); email.classList.toggle('is-invalid', !ve);
+  const vp = pass.value.length >= 6; pass.classList.toggle('is-invalid', !vp);
+  if(!(ok && ve && vp)) return;
+
+  // TODO: connect to your backend (PHP / Node / Firebase) here
+  modal.hide();
+  showToast(mode === 'signup' ? 'Account created! Welcome to SkillSwap 🎉' : 'Logged in successfully!');
+});
+
+// ---------- Toast ----------
+function showToast(msg){
+  document.getElementById('toastMsg').textContent = msg;
+  bootstrap.Toast.getOrCreateInstance(document.getElementById('toast'), {delay:3000}).show();
+}
+
+// ---------- Navbar shadow, active link, back-to-top ----------
+const nav = document.getElementById('nav'), toTop = document.getElementById('toTop');
+const links = document.querySelectorAll('.nav-link');
+const secs = ['how','skills','about'].map(id => document.getElementById(id));
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', scrollY > 10);
+  toTop.style.display = scrollY > 500 ? 'block' : 'none';
+  let cur = '';
+  secs.forEach(s => { if(scrollY >= s.offsetTop - 120) cur = s.id; });
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + cur));
+});
+toTop.addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
+
+// Close mobile menu after clicking a link
+document.querySelectorAll('.navbar-collapse a.nav-link').forEach(a => a.addEventListener('click', () => {
+  const c = document.getElementById('menu');
+  if(c.classList.contains('show')) bootstrap.Collapse.getInstance(c).hide();
+}));
+
+// ---------- Animated counters ----------
+document.querySelectorAll('.count').forEach(el => {
+  const target = +el.dataset.target; let n = 0;
+  if(target === 0) return;
+  const step = setInterval(() => { n++; el.textContent = n; if(n >= target) clearInterval(step); }, 120);
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
